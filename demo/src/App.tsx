@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { GitFolioCard } from "git-folio/react";
+import { GitFolioCard } from "@nannoy/git-folio/react";
 import "./App.css";
 
 // ─── Constants ───────────────────────────────────────────────────────────────

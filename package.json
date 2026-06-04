@@ -1,5 +1,5 @@
 {
-  "name": "git-folio",
+  "name": "@nannoy/git-folio",
   "version": "0.1.0",
   "description": "Embeddable GitHub stats card for developer portfolios",
   "author": "Nannoy",

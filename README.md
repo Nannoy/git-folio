@@ -1,17 +1,17 @@
-# git-folio
+# @nannoy/git-folio
 
 Embeddable GitHub stats card for developer portfolios. No API token required — works entirely with public GitHub data.
 
 ## Install
 
 ```bash
-npm install git-folio
+npm install @nannoy/git-folio
 ```
 
 ## Quick Start — Vanilla JS
 
 ```ts
-import { fetchGitHubStats } from "git-folio";
+import { fetchGitHubStats } from "@nannoy/git-folio";
 
 const stats = await fetchGitHubStats({ username: "torvalds" });
 
@@ -25,7 +25,7 @@ console.log(stats.contributionCalendar);  // ContributionWeek[]
 ## React Component
 
 ```tsx
-import { GitFolioCard } from "git-folio/react";
+import { GitFolioCard } from "@nannoy/git-folio/react";
 
 export default function Portfolio() {
   return (
@@ -99,7 +99,7 @@ interface GitFolioStats {
 ## Error Handling
 
 ```ts
-import { fetchGitHubStats, GitFolioError } from "git-folio";
+import { fetchGitHubStats, GitFolioError } from "@nannoy/git-folio";
 
 try {
   const stats = await fetchGitHubStats({ username });
@@ -126,7 +126,7 @@ CSS custom properties can be overridden on any ancestor:
 ```css
 .my-portfolio {
   --gf-accent: #a78bfa;
-  --gf-accent-rgb: 167,139,250;
+  --gf-accent-rgb: 167, 139, 250;
   --gf-radius: 12px;
   --gf-font: "Inter", sans-serif;
 }
@@ -134,4 +134,4 @@ CSS custom properties can be overridden on any ancestor:
 
 ## License
 
-MIT
+MIT — [github.com/Nannoy/git-folio](https://github.com/Nannoy/git-folio)
