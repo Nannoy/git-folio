@@ -67,18 +67,18 @@
 
 /* ─── Card shell ──────────────────────────────────────────────────────────── */
 .gf-card {
-  font-family:  var(--gf-font);
-  background:   var(--gf-bg);
-  border:       1px solid var(--gf-border);
-  border-radius:var(--gf-radius);
-  box-shadow:   var(--gf-shadow), var(--gf-glow);
-  padding:      32px;
-  max-width:    700px;
-  width:        100%;
-  box-sizing:   border-box;
-  color:        var(--gf-text-primary);
-  position:     relative;
-  overflow:     hidden;
+  font-family:   var(--gf-font);
+  background:    var(--gf-bg);
+  border:        1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+  box-shadow:    var(--gf-shadow), var(--gf-glow);
+  padding:       32px;
+  max-width:     700px;
+  width:         100%;
+  box-sizing:    border-box;
+  color:         var(--gf-text-primary);
+  position:      relative;
+  overflow:      hidden;
 }
 
 .gf-card * {
@@ -110,7 +110,6 @@
   z-index: 1;
 }
 
-/* Lift all direct children above the pseudo-element layers */
 .gf-card > * {
   position: relative;
   z-index: 2;
@@ -135,7 +134,7 @@
 }
 
 .gf-avatar-wrap {
-  position:   relative;
+  position:    relative;
   flex-shrink: 0;
 }
 
@@ -144,12 +143,12 @@
 }
 
 .gf-avatar-ring {
-  position:   absolute;
-  inset:      -3px;
+  position:      absolute;
+  inset:         -3px;
   border-radius: 50%;
-  background: conic-gradient(var(--gf-accent), transparent 60%, var(--gf-accent));
-  opacity:    0.5;
-  animation:  gf-spin 8s linear infinite;
+  background:    conic-gradient(var(--gf-accent), transparent 60%, var(--gf-accent));
+  opacity:       0.5;
+  animation:     gf-spin 8s linear infinite;
 }
 
 .gf-avatar {
@@ -199,8 +198,8 @@
 }
 
 .gf-login a:hover {
-  text-decoration:        underline;
-  text-underline-offset:  3px;
+  text-decoration:       underline;
+  text-underline-offset: 3px;
 }
 
 .gf-bio {
@@ -215,12 +214,12 @@
 }
 
 .gf-meta {
-  display:   flex;
-  flex-wrap: wrap;
-  gap:       10px 18px;
-  font-size: 0.775rem;
-  color:     var(--gf-text-muted);
-  margin-top:8px;
+  display:    flex;
+  flex-wrap:  wrap;
+  gap:        10px 18px;
+  font-size:  0.775rem;
+  color:      var(--gf-text-muted);
+  margin-top: 8px;
 }
 
 .gf-meta-item {
@@ -253,13 +252,13 @@
 }
 
 .gf-stat {
-  background:  var(--gf-bg-raised);
-  border:      1px solid var(--gf-border);
+  background:    var(--gf-bg-raised);
+  border:        1px solid var(--gf-border);
   border-radius: 12px;
-  padding:     14px 10px 12px;
-  text-align:  center;
-  transition:  border-color 0.2s, transform 0.2s;
-  cursor:      default;
+  padding:       14px 10px 12px;
+  text-align:    center;
+  transition:    border-color 0.2s, transform 0.2s;
+  cursor:        default;
 }
 
 .gf-stat:hover {
@@ -366,29 +365,31 @@
 }
 
 .gf-lang-pct {
-  color:      var(--gf-text-muted);
-  font-size:  0.7rem;
-  margin-left:1px;
+  color:       var(--gf-text-muted);
+  font-size:   0.7rem;
+  margin-left: 1px;
 }
 
 /* ─── Heatmap ─────────────────────────────────────────────────────────────── */
 .gf-heatmap-meta {
-  display:         flex;
-  justify-content: space-between;
-  align-items:     center;
-  margin-bottom:   10px;
+  display:     flex;
+  flex-wrap:   wrap;
+  gap:         8px 12px;
+  align-items: center;
+  margin-bottom: 10px;
 }
 
 .gf-heatmap-meta .gf-section-label {
   flex:          1;
+  min-width:     80px;
   margin-bottom: 0;
 }
 
 .gf-heatmap {
-  display:  flex;
-  gap:      3px;
-  overflow: hidden;
-  width:    100%;
+  display:    flex;
+  gap:        3px;
+  overflow:   hidden;
+  width:      100%;
   margin-top: 12px;
 }
 
@@ -408,17 +409,18 @@
   cursor:        default;
 }
 
-.gf-heatmap-cell:hover                 { opacity: 0.7; }
-.gf-heatmap-cell[data-level="0"]       { background: var(--gf-heat-0); }
-.gf-heatmap-cell[data-level="1"]       { background: var(--gf-heat-1); }
-.gf-heatmap-cell[data-level="2"]       { background: var(--gf-heat-2); }
-.gf-heatmap-cell[data-level="3"]       { background: var(--gf-heat-3); }
-.gf-heatmap-cell[data-level="4"]       { background: var(--gf-heat-4); }
+.gf-heatmap-cell:hover              { opacity: 0.7; }
+.gf-heatmap-cell[data-level="0"]    { background: var(--gf-heat-0); }
+.gf-heatmap-cell[data-level="1"]    { background: var(--gf-heat-1); }
+.gf-heatmap-cell[data-level="2"]    { background: var(--gf-heat-2); }
+.gf-heatmap-cell[data-level="3"]    { background: var(--gf-heat-3); }
+.gf-heatmap-cell[data-level="4"]    { background: var(--gf-heat-4); }
 
 .gf-heatmap-badges {
   display:     flex;
   align-items: center;
-  gap:         12px;
+  gap:         8px;
+  flex-wrap:   wrap;
 }
 
 .gf-streak-pill {
@@ -445,6 +447,7 @@
   padding:        2px 10px;
   font-weight:    500;
   letter-spacing: 0.02em;
+  white-space:    nowrap;
 }
 
 /* ─── Loading skeleton ────────────────────────────────────────────────────── */
@@ -467,7 +470,7 @@
 
 .gf-skel--circle {
   border-radius: 50%;
-  flex-shrink: 0;
+  flex-shrink:   0;
 }
 
 .gf-skel-grid {
@@ -526,4 +529,47 @@
   margin:      0;
   max-width:   320px;
   line-height: 1.5;
+}
+
+/* ─── Mobile ──────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .gf-card {
+    padding:       20px 16px;
+    border-radius: 16px;
+  }
+
+  /* 2-column stat grids on small phones */
+  .gf-stats-grid,
+  .gf-skel-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .gf-stats-grid--secondary {
+    margin-top: -10px;
+  }
+
+  .gf-stat-value {
+    font-size: 1.1rem;
+  }
+
+  .gf-avatar {
+    width:  56px;
+    height: 56px;
+  }
+
+  .gf-name {
+    font-size: 1.05rem;
+  }
+
+  /* Stack heatmap meta vertically */
+  .gf-heatmap-meta {
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            8px;
+  }
+
+  .gf-heatmap-meta .gf-section-label {
+    width: 100%;
+  }
 }

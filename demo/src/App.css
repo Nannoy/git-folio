@@ -11,17 +11,17 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  margin:     0;
+  padding:    0;
 }
 
 body {
-  background:              #05070e;
-  min-height:              100vh;
-  color:                   #eef2ff;
-  font-family:             'Figtree', system-ui, sans-serif;
-  -webkit-font-smoothing:  antialiased;
-  overflow-x:              hidden;
+  background:             #05070e;
+  min-height:             100vh;
+  color:                  #eef2ff;
+  font-family:            'Figtree', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x:             hidden;
 }
 
 /* ─── Ambient background ─────────────────────────────────────────────────── */
@@ -42,8 +42,8 @@ body {
 }
 
 .demo-orb--1 {
-  width:      600px;
-  height:     600px;
+  width:      min(600px, 100vw);
+  height:     min(600px, 100vw);
   top:        -200px;
   left:       -100px;
   background: radial-gradient(circle, var(--accent), transparent 70%);
@@ -51,8 +51,8 @@ body {
 }
 
 .demo-orb--2 {
-  width:      400px;
-  height:     400px;
+  width:      min(400px, 80vw);
+  height:     min(400px, 80vw);
   bottom:     -100px;
   right:      -50px;
   background: radial-gradient(circle, var(--accent), transparent 70%);
@@ -80,29 +80,29 @@ body {
     linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
   background-size: 60px 60px;
-  mask-image:       radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+  mask-image:      radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
 }
 
 /* ─── Layout shell ───────────────────────────────────────────────────────── */
 .demo-shell {
-  position:        relative;
-  z-index:         1;
-  min-height:      100vh;
-  display:         flex;
-  flex-direction:  column;
+  position:       relative;
+  z-index:        1;
+  min-height:     100vh;
+  display:        flex;
+  flex-direction: column;
 }
 
 /* ─── Header ─────────────────────────────────────────────────────────────── */
 .demo-header {
-  display:          flex;
-  align-items:      center;
-  padding:          22px 40px;
-  border-bottom:    1px solid rgba(255, 255, 255, 0.05);
-  backdrop-filter:  blur(20px);
-  background:       rgba(5, 7, 14, 0.6);
-  position:         sticky;
-  top:              0;
-  z-index:          100;
+  display:         flex;
+  align-items:     center;
+  padding:         16px 20px;
+  border-bottom:   1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  background:      rgba(5, 7, 14, 0.6);
+  position:        sticky;
+  top:             0;
+  z-index:         100;
 }
 
 .demo-logo {
@@ -113,7 +113,7 @@ body {
 
 .demo-logo-wordmark {
   font-family:    'DM Mono', monospace;
-  font-size:      1.1rem;
+  font-size:      1rem;
   font-weight:    500;
   color:          var(--accent);
   letter-spacing: -0.01em;
@@ -131,7 +131,7 @@ body {
 
 .demo-header-tag {
   margin-left:    auto;
-  font-size:      0.72rem;
+  font-size:      0.65rem;
   font-family:    'DM Mono', monospace;
   color:          rgba(255, 255, 255, 0.2);
   letter-spacing: 0.1em;
@@ -140,21 +140,15 @@ body {
 
 /* ─── Main grid ──────────────────────────────────────────────────────────── */
 .demo-main {
-  flex:       1;
-  display:    grid;
+  flex:                  1;
+  display:               grid;
   grid-template-columns: 300px 1fr;
-  gap:        40px;
-  max-width:  1200px;
-  width:      100%;
-  margin:     0 auto;
-  padding:    48px 40px;
-  align-items:start;
-}
-
-@media (max-width: 900px) {
-  .demo-main {
-    grid-template-columns: 1fr;
-  }
+  gap:                   32px;
+  max-width:             1200px;
+  width:                 100%;
+  margin:                0 auto;
+  padding:               40px 32px;
+  align-items:           start;
 }
 
 /* ─── Sidebar ────────────────────────────────────────────────────────────── */
@@ -165,7 +159,7 @@ body {
   padding:         24px;
   backdrop-filter: blur(24px);
   position:        sticky;
-  top:             88px;
+  top:             72px;
 }
 
 .demo-sidebar-title {
@@ -205,17 +199,19 @@ body {
 }
 
 .demo-input {
-  width:           100%;
-  padding:         10px 13px;
-  background:      rgba(255, 255, 255, 0.04);
-  border:          1px solid rgba(255, 255, 255, 0.08);
-  border-radius:   10px;
-  color:           #eef2ff;
-  font-size:       0.875rem;
-  font-family:     'Figtree', sans-serif;
-  outline:         none;
-  transition:      border-color 0.2s, background 0.2s;
+  width:              100%;
+  padding:            10px 13px;
+  background:         rgba(255, 255, 255, 0.04);
+  border:             1px solid rgba(255, 255, 255, 0.08);
+  border-radius:      10px;
+  color:              #eef2ff;
+  font-size:          0.875rem;
+  font-family:        'Figtree', sans-serif;
+  outline:            none;
+  transition:         border-color 0.2s, background 0.2s;
   -webkit-appearance: none;
+  /* Prevent iOS zoom on focus (font-size must be >= 16px for inputs) */
+  font-size:          16px;
 }
 
 .demo-input:focus {
@@ -224,13 +220,14 @@ body {
 }
 
 .demo-input::placeholder {
-  color: rgba(255, 255, 255, 0.18);
+  color:     rgba(255, 255, 255, 0.18);
+  font-size: 14px;
 }
 
 /* ─── Submit button ──────────────────────────────────────────────────────── */
 .demo-btn {
   width:          100%;
-  padding:        11px;
+  padding:        12px;
   background:     var(--accent);
   color:          #05070e;
   border:         none;
@@ -242,6 +239,8 @@ body {
   letter-spacing: 0.01em;
   transition:     opacity 0.15s, transform 0.15s;
   margin-top:     4px;
+  /* Ensure minimum tap target on mobile */
+  min-height:     44px;
 }
 
 .demo-btn:hover  { opacity: 0.88; transform: translateY(-1px); }
@@ -256,17 +255,17 @@ body {
 
 /* ─── Segment controls ───────────────────────────────────────────────────── */
 .demo-seg {
-  display:      flex;
-  background:   rgba(255, 255, 255, 0.04);
-  border:       1px solid rgba(255, 255, 255, 0.07);
-  border-radius:9px;
-  padding:      3px;
-  gap:          2px;
+  display:       flex;
+  background:    rgba(255, 255, 255, 0.04);
+  border:        1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 9px;
+  padding:       3px;
+  gap:           2px;
 }
 
 .demo-seg-btn {
   flex:          1;
-  padding:       7px 4px;
+  padding:       8px 4px;
   background:    none;
   border:        none;
   color:         rgba(255, 255, 255, 0.35);
@@ -276,6 +275,7 @@ body {
   cursor:        pointer;
   border-radius: 6px;
   transition:    background 0.15s, color 0.15s;
+  min-height:    36px;
 }
 
 .demo-seg-btn--active {
@@ -291,8 +291,8 @@ body {
 }
 
 .demo-swatch {
-  width:          28px;
-  height:         28px;
+  width:          32px;
+  height:         32px;
   border-radius:  8px;
   border:         2px solid transparent;
   cursor:         pointer;
@@ -312,7 +312,7 @@ body {
   display:         flex;
   align-items:     center;
   justify-content: space-between;
-  padding:         8px 0;
+  padding:         10px 0;
 }
 
 .demo-toggle-label {
@@ -323,8 +323,8 @@ body {
 
 .demo-toggle {
   position:    relative;
-  width:       36px;
-  height:      20px;
+  width:       44px;
+  height:      24px;
   flex-shrink: 0;
 }
 
@@ -338,7 +338,7 @@ body {
   position:      absolute;
   inset:         0;
   background:    rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
+  border-radius: 12px;
   cursor:        pointer;
   transition:    background 0.2s;
 }
@@ -350,8 +350,8 @@ body {
 .demo-toggle-track::after {
   content:       '';
   position:      absolute;
-  width:         14px;
-  height:        14px;
+  width:         18px;
+  height:        18px;
   background:    #fff;
   border-radius: 50%;
   top:           3px;
@@ -361,7 +361,7 @@ body {
 }
 
 .demo-toggle input:checked + .demo-toggle-track::after {
-  transform: translateX(16px);
+  transform: translateX(20px);
 }
 
 /* ─── Preview area ───────────────────────────────────────────────────────── */
@@ -399,7 +399,7 @@ body {
   align-items:     center;
   justify-content: center;
   gap:             16px;
-  padding:         60px 32px;
+  padding:         48px 24px;
   border:          1px dashed rgba(255, 255, 255, 0.08);
   border-radius:   20px;
   text-align:      center;
@@ -419,12 +419,13 @@ body {
 
 .demo-empty-hint {
   font-family:   'DM Mono', monospace;
-  font-size:     0.72rem;
+  font-size:     0.7rem;
   color:         rgba(var(--accent-rgb), 0.4);
   background:    rgba(var(--accent-rgb), 0.06);
   border:        1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: 8px;
   padding:       6px 14px;
+  word-break:    break-all;
 }
 
 /* ─── Card entrance ──────────────────────────────────────────────────────── */
@@ -440,7 +441,7 @@ body {
 /* ─── Footer ─────────────────────────────────────────────────────────────── */
 .demo-footer {
   text-align:     center;
-  padding:        24px 40px;
+  padding:        20px 24px;
   border-top:     1px solid rgba(255, 255, 255, 0.05);
   font-size:      0.72rem;
   font-family:    'DM Mono', monospace;
@@ -448,4 +449,72 @@ body {
   letter-spacing: 0.04em;
   position:       relative;
   z-index:        1;
+}
+
+/* ─── Tablet (≤ 900px) ───────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .demo-main {
+    grid-template-columns: 1fr;
+    padding:               32px 24px;
+    gap:                   24px;
+  }
+
+  /* Sidebar is no longer sticky when stacked */
+  .demo-sidebar {
+    position: static;
+  }
+}
+
+/* ─── Mobile (≤ 600px) ───────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .demo-header {
+    padding: 14px 16px;
+  }
+
+  .demo-header-tag {
+    display: none;
+  }
+
+  .demo-main {
+    padding: 20px 16px;
+    gap:     20px;
+  }
+
+  .demo-sidebar {
+    padding:       20px 16px;
+    border-radius: 14px;
+  }
+
+  /* Inline config controls on mobile: 2-col grid for seg + swatches */
+  .demo-seg {
+    width: 100%;
+  }
+
+  .demo-empty {
+    padding: 36px 16px;
+  }
+
+  .demo-empty-hint {
+    font-size: 0.65rem;
+  }
+
+  .demo-footer {
+    font-size: 0.65rem;
+    padding:   16px;
+  }
+}
+
+/* ─── Very small (≤ 380px) ───────────────────────────────────────────────── */
+@media (max-width: 380px) {
+  .demo-main {
+    padding: 16px 12px;
+  }
+
+  .demo-sidebar {
+    padding: 16px 12px;
+  }
+
+  .demo-logo-badge {
+    display: none;
+  }
 }
