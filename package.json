@@ -1,0 +1,63 @@
+{
+  "name": "git-folio",
+  "version": "0.1.0",
+  "description": "Embeddable GitHub stats card for developer portfolios",
+  "author": "Nannoy",
+  "license": "MIT",
+  "keywords": [
+    "github",
+    "stats",
+    "portfolio",
+    "react",
+    "component",
+    "developer"
+  ],
+  "homepage": "https://github.com/Nannoy/git-folio#readme",
+  "bugs": {
+    "url": "https://github.com/Nannoy/git-folio/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nannoy/git-folio"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.mjs",
+      "require": "./dist/react/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "react": "^18.3.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0"
+  }
+}
